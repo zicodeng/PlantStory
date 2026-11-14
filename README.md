@@ -196,6 +196,8 @@ Ideas, bug reports, design improvements, and code contributions are welcome.
 
 Please keep pull requests focused, preserve the local-first privacy model, and never commit API keys, signing credentials, or personal data.
 
+For repeatable manual testing, see the [mixed garden simulator fixtures](SIMULATOR_FIXTURES.md).
+
 ## Support the project
 
 If PlantStory is useful to you, [star the project on GitHub](https://github.com/zicodeng/PlantStory) to help other plant lovers discover it.
