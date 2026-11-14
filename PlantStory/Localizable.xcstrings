@@ -127,6 +127,23 @@
         }
       }
     },
+    "1 day overdue · Due %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 day overdue · Due %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已逾期1天 · 原定%@"
+          }
+        }
+      }
+    },
     "1 day" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2051,6 +2068,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld天"
+          }
+        }
+      }
+    },
+    "%lld days overdue · Due %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days overdue · Due %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已逾期%lld天 · 原定%@"
           }
         }
       }
@@ -5562,6 +5596,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该检查了"
+          }
+        }
+      }
+    },
+    "Due in %lld days · %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Due in %lld days · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld天后到期 · %@"
           }
         }
       }

@@ -41,9 +41,14 @@ enum WateringReminderText {
         let time = AppLocalization.dateString(dueDate, dateStyle: .none, timeStyle: .short)
 
         if dayDifference < 0 {
+            let due = AppLocalization.dateString(dueDate, dateStyle: .medium, timeStyle: .short)
+            if dayDifference == -1 {
+                return AppLocalization.string("1 day overdue · Due %@", due)
+            }
             return AppLocalization.string(
-                "Overdue since %@",
-                AppLocalization.dateString(dueDate, dateStyle: .medium, timeStyle: .short)
+                "%lld days overdue · Due %@",
+                Int64(-dayDifference),
+                due
             )
         }
         if dayDifference == 0 {
@@ -53,7 +58,8 @@ enum WateringReminderText {
             return AppLocalization.string("Due tomorrow at %@", time)
         }
         return AppLocalization.string(
-            "Due %@",
+            "Due in %lld days · %@",
+            Int64(dayDifference),
             AppLocalization.dateString(dueDate, dateStyle: .medium, timeStyle: .short)
         )
     }
