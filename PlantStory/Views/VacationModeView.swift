@@ -123,7 +123,6 @@ struct VacationModeView: View {
                     VStack(alignment: .leading, spacing: 7) {
                         Text(entry.plant.name)
                             .font(.headline)
-                            .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                         Text(entry.dueStatus)
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
@@ -140,6 +139,7 @@ struct VacationModeView: View {
                 Text("Watered today")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .padding(.vertical, 6)
                     .frame(minHeight: 44)
                     .padding(.horizontal, 12)
             } else {
@@ -161,6 +161,8 @@ struct VacationModeView: View {
                 .padding(.horizontal, 12)
             }
         }
+        .lineLimit(1)
+        .truncationMode(.tail)
         .padding(8)
         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
     }
