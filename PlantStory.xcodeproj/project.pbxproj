@@ -28,6 +28,7 @@
 		A10000000000000000000013 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* Localizable.xcstrings */; };
 		A10000000000000000000014 /* WateringReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* WateringReminderService.swift */; };
 		A10000000000000000000015 /* WateringReminderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* WateringReminderView.swift */; };
+		A1000000000000000000002D /* VacationModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000044 /* VacationModeView.swift */; };
 		A10000000000000000000016 /* PlantWikiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000018 /* PlantWikiView.swift */; };
 		A10000000000000000000017 /* PlantProblemGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000019 /* PlantProblemGuideView.swift */; };
 		A10000000000000000000018 /* LeafShapesPatternsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000020 /* LeafShapesPatternsView.swift */; };
@@ -106,6 +107,7 @@
 		B10000000000000000000015 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B10000000000000000000016 /* WateringReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WateringReminderService.swift; sourceTree = "<group>"; };
 		B10000000000000000000017 /* WateringReminderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WateringReminderView.swift; sourceTree = "<group>"; };
+		B10000000000000000000044 /* VacationModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VacationModeView.swift; sourceTree = "<group>"; };
 		B10000000000000000000018 /* PlantWikiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantWikiView.swift; sourceTree = "<group>"; };
 		B10000000000000000000019 /* PlantProblemGuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantProblemGuideView.swift; sourceTree = "<group>"; };
 		B10000000000000000000020 /* LeafShapesPatternsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeafShapesPatternsView.swift; sourceTree = "<group>"; };
@@ -218,6 +220,7 @@
 				B10000000000000000000011 /* OpenAIKeyView.swift */,
 				B10000000000000000000012 /* SettingsView.swift */,
 				B10000000000000000000017 /* WateringReminderView.swift */,
+				B10000000000000000000044 /* VacationModeView.swift */,
 				B10000000000000000000018 /* PlantWikiView.swift */,
 				B10000000000000000000019 /* PlantProblemGuideView.swift */,
 				B10000000000000000000020 /* LeafShapesPatternsView.swift */,
@@ -404,6 +407,7 @@
 				A10000000000000000000012 /* TipJarStore.swift in Sources */,
 				A10000000000000000000014 /* WateringReminderService.swift in Sources */,
 				A10000000000000000000015 /* WateringReminderView.swift in Sources */,
+				A1000000000000000000002D /* VacationModeView.swift in Sources */,
 				A10000000000000000000016 /* PlantWikiView.swift in Sources */,
 				A10000000000000000000017 /* PlantProblemGuideView.swift in Sources */,
 				A10000000000000000000018 /* LeafShapesPatternsView.swift in Sources */,

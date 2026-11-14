@@ -130,6 +130,23 @@ struct SettingsView: View {
                                 }
                                 .buttonStyle(.plain)
                                 .accessibilityHint("Manage watering reminder notifications")
+
+                                Divider()
+                                    .overlay(.white.opacity(0.1))
+                                    .padding(.leading, 76)
+
+                                NavigationLink {
+                                    VacationModeView()
+                                        .toolbar(.visible, for: .navigationBar)
+                                } label: {
+                                    settingsFeatureRow(
+                                        icon: "suitcase.fill",
+                                        iconColor: storageTeal,
+                                        title: "Vacation Mode",
+                                        description: AppLocalization.string("Preview watering due before or during a trip")
+                                    )
+                                }
+                                .buttonStyle(.plain)
                             }
                             .background(panel, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
                             .overlay {

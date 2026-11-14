@@ -2,6 +2,12 @@
 
 All notable user-facing changes to PlantStory are recorded here under **New features** and **Bug fixes**. These entries can also be used to prepare App Store “What’s New” notes.
 
+## [1.17] - Unreleased
+
+### New features
+
+- Use Vacation Mode in Settings to see which plants are due for watering within a window you choose and log early watering before a trip.
+
 ## [1.16] - 2026-10-30
 
 ### Bug fixes
