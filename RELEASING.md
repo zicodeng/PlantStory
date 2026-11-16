@@ -125,6 +125,8 @@ git push origin main v1.1
 
 Create the tag only after the version is distributed. This makes the final tag clearly mean "publicly released," rather than merely submitted or approved.
 
+After verifying the push, leave the checkout on `main`.
+
 ### 7. Clean up
 
 After confirming the release and tag on the remote:
