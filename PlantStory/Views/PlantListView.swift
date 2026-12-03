@@ -81,10 +81,13 @@ struct PlantListView: View {
             Group {
                 if store.plants.isEmpty {
                     emptyLanding
-                } else {
+                } else if gardenView == .plants {
                     populatedGarden
+                } else {
+                    GardenCareCalendar(gardenHeader: gardenHeader, forest: forest, panel: panel, lime: lime)
                 }
             }
+            .animation(.easeInOut(duration: 0.2), value: gardenView)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: UUID.self) { id in
                 if let plant = store.plants.first(where: { $0.id == id }) {
@@ -120,136 +123,128 @@ struct PlantListView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    header
-                    viewPicker
+                    gardenHeader
 
-                    Group {
-                        if gardenView == .plants {
-                            searchField
+                    searchField
 
-                            HStack(spacing: 8) {
-                                Text("Your collection")
-                                    .font(.system(.title3, design: .serif, weight: .semibold))
-                                    .foregroundStyle(.white)
-                                Spacer()
+                    HStack(spacing: 8) {
+                        Text("Your collection")
+                            .font(.system(.title3, design: .serif, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Spacer()
 
-                                Menu {
-                                    Picker("Sort plants", selection: $sortOption) {
-                                        ForEach(PlantSortOption.allCases) { option in
-                                            Label(option.title, systemImage: option.icon)
-                                            .tag(option)
-                                        }
-                                    }
-
-                                    Divider()
-
-                                    Picker("Sort direction", selection: $sortDirection) {
-                                        ForEach(PlantSortDirection.allCases) { direction in
-                                            Label(direction.title, systemImage: direction.icon)
-                                                .tag(direction)
-                                        }
-                                    }
-                                } label: {
-                                    Label("Sort", systemImage: "arrow.up.arrow.down")
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(lime)
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 6)
-                                        .background(.white.opacity(0.09), in: Capsule())
+                        Menu {
+                            Picker("Sort plants", selection: $sortOption) {
+                                ForEach(PlantSortOption.allCases) { option in
+                                    Label(option.title, systemImage: option.icon)
+                                    .tag(option)
                                 }
-                                .accessibilityLabel("Sort plants")
-                                .accessibilityValue("\(sortOption.title), \(sortDirection.title)")
-
-                                Menu {
-                                    Picker("Plant layout", selection: $gardenGridLayoutCode) {
-                                        ForEach(GardenGridLayout.allCases) { layout in
-                                            Label(layout.title, systemImage: layout.icon)
-                                                .tag(layout.rawValue)
-                                        }
-                                    }
-                                } label: {
-                                    Image(systemName: gardenGridLayout.icon)
-                                        .font(.caption.weight(.semibold))
-                                        .foregroundStyle(lime)
-                                        .frame(width: 30, height: 28)
-                                        .background(.white.opacity(0.09), in: Capsule())
-                                        .padding(.horizontal, 7)
-                                        .padding(.vertical, 8)
-                                        .contentShape(Rectangle())
-                                }
-                                .accessibilityLabel("Plant layout")
-                                .accessibilityValue(gardenGridLayout.title)
-
-                                Text("\(visiblePlants.count)")
-                                    .font(.caption.weight(.bold))
-                                    .foregroundStyle(lime)
-                                    .padding(.horizontal, 10)
-                                    .padding(.vertical, 5)
-                                    .background(.white.opacity(0.09), in: Capsule())
                             }
 
-                            if visiblePlants.isEmpty {
-                                noSearchResults
-                            } else {
-                                LazyVStack(alignment: .leading, spacing: 26) {
-                                    ForEach(locationSections) { section in
-                                        VStack(alignment: .leading, spacing: 12) {
-                                            locationHeader(section)
+                            Divider()
 
-                                            LazyVGrid(
-                                                columns: columns,
-                                                alignment: .leading,
-                                                spacing: gardenGridLayout.rowSpacing
-                                            ) {
-                                                ForEach(section.plants) { plant in
-                                                    gardenCard(for: plant)
-                                                        .accessibilityHidden(true)
-                                                        .overlay {
-                                                            NavigationLink(value: plant.id) {
-                                                                Color.clear
-                                                                    .contentShape(Rectangle())
-                                                            }
-                                                            .buttonStyle(.plain)
-                                                            .accessibilityLabel(
-                                                                gardenCardAccessibilityLabel(for: plant)
-                                                            )
-                                                            .accessibilityValue(
-                                                                plant.isDeceased ? "In memory" : "Growing"
-                                                            )
-                                                            .accessibilityHint("Opens plant details")
-                                                        }
-                                                        .contextMenu {
-                                                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                                                plantToDelete = plant
-                                                            }
-                                                        }
-                                                }
-                                            }
-                                        }
-                                    }
+                            Picker("Sort direction", selection: $sortDirection) {
+                                ForEach(PlantSortDirection.allCases) { direction in
+                                    Label(direction.title, systemImage: direction.icon)
+                                        .tag(direction)
                                 }
-                                .animation(.easeInOut(duration: 0.2), value: sortOption)
-                                .animation(.easeInOut(duration: 0.2), value: sortDirection)
-                                .animation(.easeInOut(duration: 0.2), value: gardenGridLayout)
                             }
-                        } else {
-                            GardenCareCalendar(
-                                plants: store.plants,
-                                forest: forest,
-                                panel: panel,
-                                lime: lime
-                            )
+                        } label: {
+                            Label("Sort", systemImage: "arrow.up.arrow.down")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(lime)
+                                .padding(.horizontal, 10)
+                                .padding(.vertical, 6)
+                                .background(.white.opacity(0.09), in: Capsule())
                         }
+                        .accessibilityLabel("Sort plants")
+                        .accessibilityValue("\(sortOption.title), \(sortDirection.title)")
+
+                        Menu {
+                            Picker("Plant layout", selection: $gardenGridLayoutCode) {
+                                ForEach(GardenGridLayout.allCases) { layout in
+                                    Label(layout.title, systemImage: layout.icon)
+                                        .tag(layout.rawValue)
+                                }
+                            }
+                        } label: {
+                            Image(systemName: gardenGridLayout.icon)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(lime)
+                                .frame(width: 30, height: 28)
+                                .background(.white.opacity(0.09), in: Capsule())
+                                .padding(.horizontal, 7)
+                                .padding(.vertical, 8)
+                                .contentShape(Rectangle())
+                        }
+                        .accessibilityLabel("Plant layout")
+                        .accessibilityValue(gardenGridLayout.title)
+
+                        Text("\(visiblePlants.count)")
+                            .font(.caption.weight(.bold))
+                            .foregroundStyle(lime)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 5)
+                            .background(.white.opacity(0.09), in: Capsule())
                     }
-                    .id(gardenView)
-                    .transition(.opacity)
-                    .animation(.easeInOut(duration: 0.2), value: gardenView)
+
+                    if visiblePlants.isEmpty {
+                        noSearchResults
+                    } else {
+                        LazyVStack(alignment: .leading, spacing: 26) {
+                            ForEach(locationSections) { section in
+                                VStack(alignment: .leading, spacing: 12) {
+                                    locationHeader(section)
+
+                                    LazyVGrid(
+                                        columns: columns,
+                                        alignment: .leading,
+                                        spacing: gardenGridLayout.rowSpacing
+                                    ) {
+                                        ForEach(section.plants) { plant in
+                                            gardenCard(for: plant)
+                                                .accessibilityHidden(true)
+                                                .overlay {
+                                                    NavigationLink(value: plant.id) {
+                                                        Color.clear
+                                                            .contentShape(Rectangle())
+                                                    }
+                                                    .buttonStyle(.plain)
+                                                    .accessibilityLabel(
+                                                        gardenCardAccessibilityLabel(for: plant)
+                                                    )
+                                                    .accessibilityValue(
+                                                        plant.isDeceased ? "In memory" : "Growing"
+                                                    )
+                                                    .accessibilityHint("Opens plant details")
+                                                }
+                                                .contextMenu {
+                                                    Button("Delete", systemImage: "trash", role: .destructive) {
+                                                        plantToDelete = plant
+                                                    }
+                                                }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        .animation(.easeInOut(duration: 0.2), value: sortOption)
+                        .animation(.easeInOut(duration: 0.2), value: sortDirection)
+                        .animation(.easeInOut(duration: 0.2), value: gardenGridLayout)
+                    }
                 }
                 .padding(.horizontal, 18)
                 .padding(.top, 14)
                 .padding(.bottom, 36)
             }
             .scrollDismissesKeyboard(.interactively)
+        }
+    }
+
+    private var gardenHeader: some View {
+        VStack(alignment: .leading, spacing: 22) {
+            header
+            viewPicker
         }
     }
 
@@ -803,9 +798,11 @@ private enum GardenViewMode: String, CaseIterable, Identifiable {
     }
 }
 
-private struct GardenCareCalendar: View {
+private struct GardenCareCalendar<GardenHeader: View>: View {
+    @EnvironmentObject private var store: PlantStore
+    @EnvironmentObject private var appNavigation: AppNavigationStore
     @AppStorage(WateringSeason.storageKey) private var activeSeasonCode = WateringSeason.suggested().rawValue
-    let plants: [Plant]
+    let gardenHeader: GardenHeader
     let forest: Color
     let panel: Color
     let lime: Color
@@ -817,6 +814,8 @@ private struct GardenCareCalendar: View {
     private let waterBlue = Color(red: 0.22, green: 0.64, blue: 0.88)
     private let overdueRed = Color(red: 0.95, green: 0.36, blue: 0.32)
     private let monthColumns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
+
+    private var plants: [Plant] { store.plants }
 
     private var allScheduledPlants: [GardenCareSchedule] {
         plants.compactMap { plant in
@@ -863,6 +862,58 @@ private struct GardenCareCalendar: View {
     }
 
     var body: some View {
+        List {
+            VStack(alignment: .leading, spacing: 22) {
+                gardenHeader
+                calendarControls
+            }
+            .listRowInsets(EdgeInsets(top: 14, leading: 18, bottom: 18, trailing: 18))
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+
+            if scheduledPlants.isEmpty {
+                VStack(spacing: 10) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.largeTitle)
+                        .foregroundStyle(lime)
+                    Text(emptyStateTitle)
+                        .font(.system(.headline, design: .serif, weight: .semibold))
+                        .foregroundStyle(.white)
+                    Text(emptyStateMessage)
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.6))
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 34)
+                .padding(.horizontal, 18)
+                .background(panel, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                .listRowInsets(EdgeInsets(top: 0, leading: 18, bottom: 6, trailing: 18))
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden)
+            } else {
+                ForEach(scheduledLocationSections) { section in
+                    careLocationHeader(section)
+                        .listRowInsets(EdgeInsets(top: 10, leading: 18, bottom: 6, trailing: 18))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+
+                    ForEach(section.schedules) { schedule in
+                        careRow(schedule)
+                            .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 18))
+                    }
+                }
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(forest.ignoresSafeArea())
+        .contentMargins(.bottom, 30, for: .scrollContent)
+        // Match the list's native controls to the dark garden background.
+        .environment(\.colorScheme, .dark)
+    }
+
+    private var calendarControls: some View {
         VStack(alignment: .leading, spacing: 18) {
             VStack(alignment: .leading, spacing: 5) {
                 Text("Care calendar")
@@ -911,14 +962,19 @@ private struct GardenCareCalendar: View {
                         }
                     }
                 } label: {
-                    Label(careFilter.title, systemImage: "line.3.horizontal.decrease")
-                        .font(.caption.weight(.semibold))
-                        .foregroundStyle(lime)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(.white.opacity(0.09), in: Capsule())
-                        .fixedSize(horizontal: true, vertical: false)
+                    HStack(spacing: 6) {
+                        Image(systemName: "line.3.horizontal.decrease")
+                        Text(careFilter.title)
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(lime)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(.white.opacity(0.09), in: Capsule())
                 }
+                .menuStyle(.borderlessButton)
+                .menuIndicator(.hidden)
+                .fixedSize()
                 .accessibilityLabel("Filter care")
                 .accessibilityValue(careFilter.localizedTitle)
 
@@ -928,48 +984,46 @@ private struct GardenCareCalendar: View {
                     .fixedSize(horizontal: true, vertical: false)
             }
             .padding(.top, 4)
+        }
+    }
 
-            if scheduledPlants.isEmpty {
-                VStack(spacing: 10) {
-                    Image(systemName: "checkmark.circle.fill")
-                        .font(.largeTitle)
-                        .foregroundStyle(lime)
-                    Text(emptyStateTitle)
-                        .font(.system(.headline, design: .serif, weight: .semibold))
-                        .foregroundStyle(.white)
-                    Text(emptyStateMessage)
-                        .font(.subheadline)
-                        .foregroundStyle(.white.opacity(0.6))
-                        .multilineTextAlignment(.center)
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 34)
-                .padding(.horizontal, 18)
-                .background(panel, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-            } else {
-                LazyVStack(alignment: .leading, spacing: 22) {
-                    ForEach(scheduledLocationSections) { section in
-                        VStack(alignment: .leading, spacing: 12) {
-                            careLocationHeader(section)
+    private func careRow(_ schedule: GardenCareSchedule) -> some View {
+        Button {
+            appNavigation.gardenPath.append(schedule.id)
+        } label: {
+            GardenCarePlantRow(
+                schedule: schedule,
+                panel: panel,
+                lime: lime,
+                pruneColor: pruneColor,
+                waterBlue: waterBlue,
+                overdueRed: overdueRed
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 20))
+        }
+        .buttonStyle(.plain)
+        .swipeActions(edge: .leading) {
+            waterAction(for: schedule.plant)
+        }
+        .swipeActions(edge: .trailing) {
+            waterAction(for: schedule.plant)
+        }
+        .listRowBackground(Color.clear)
+        .listRowSeparator(.hidden)
+    }
 
-                            ForEach(section.schedules) { schedule in
-                                NavigationLink(value: schedule.plant.id) {
-                                    GardenCarePlantRow(
-                                        schedule: schedule,
-                                        panel: panel,
-                                        lime: lime,
-                                        pruneColor: pruneColor,
-                                        waterBlue: waterBlue,
-                                        overdueRed: overdueRed
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                }
+    private func waterAction(for plant: Plant) -> some View {
+        Button {
+            store.water(plant)
+        } label: {
+            Label {
+                Text("Water now")
+                    .foregroundStyle(.white)
+            } icon: {
+                Image(systemName: "drop.fill")
             }
         }
+        .tint(waterBlue)
     }
 
     private func careLocationHeader(_ section: GardenCareLocationSection) -> some View {
