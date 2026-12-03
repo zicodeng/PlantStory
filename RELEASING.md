@@ -54,13 +54,13 @@ When the release is feature-complete:
 5. Run `git diff --check`, review the final diff, and commit the release version changes.
 6. Confirm the working tree contains no unintended changes before archiving.
 
-### 3. Archive and submit
+### 3. Archive and upload
 
-- The cue **archive build** authorizes this archive-preparation step only. It does not authorize upload, submission, merging into `main`, or release finalization.
+- The cues **archive app**, **archive build**, and **build the app** authorize creating and uploading a release archive to App Store Connect. An explicitly requested simulator build stays local. **I am ready to distribute** authorizes archive preparation. App Review submission, merging into `main`, and release finalization require their own cues.
 - Archive `PlantStory.xcodeproj` with the `PlantStory` scheme and normal signing.
 - Store archives under `~/Library/Developer/Xcode/Archives/YYYY-MM-DD/` so they appear in Xcode Organizer.
 - Verify the archived app and widget contain the intended version and build.
-- Upload the archive, complete the App Store metadata, and submit it to App Review.
+- For an upload cue, upload the verified archive to App Store Connect and preserve the verified version and build number during export. Confirm that Apple accepted the upload and report its processing status. App Store metadata and App Review submission are separate steps.
 - Promotional Text should describe the app's current appeal. What's New should describe changes specific to this release.
 - Draft both the English and Simplified Chinese What's New copy as plain text in this structure: one concise opening sentence beginning with `PlantStory <version>`, one blank line, then concise `•` bullets describing the shipped changes. Use as many bullets as the release needs, especially when it contains several notable features or fixes. Do not add a heading, label, Markdown list marker, or introductory paragraph outside this structure.
 - In Simplified Chinese release notes, do not insert spaces between English terms or version numbers and adjacent Chinese characters. Write `GitHub备份` and `PlantStory 1.7新增`, not `GitHub 备份` or `PlantStory 1.7 新增`.
