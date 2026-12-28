@@ -41,7 +41,15 @@ struct WildFindDetailView: View {
                 )
             )
         }
-        return result.sorted { $0.date > $1.date }
+        let calendar = Calendar.current
+        return result.enumerated().sorted { lhs, rhs in
+            let dayOrder = calendar.compare(lhs.element.date, to: rhs.element.date, toGranularity: .day)
+            if dayOrder != .orderedSame { return dayOrder == .orderedDescending }
+            // The timeline shows dates without times, so discovery leads all sightings that day.
+            if lhs.element.isPhoto != rhs.element.isPhoto { return !lhs.element.isPhoto }
+            if lhs.element.date != rhs.element.date { return lhs.element.date > rhs.element.date }
+            return lhs.offset < rhs.offset
+        }.map(\.element)
     }
 
     var body: some View {
