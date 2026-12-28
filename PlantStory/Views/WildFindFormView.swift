@@ -670,9 +670,22 @@ private struct WildFindLocationPicker: View {
         NavigationStack {
             List {
                 if !request.selection.isEmpty {
-                    Button("Clear location", systemImage: "xmark") {
+                    Button {
                         select("")
+                    } label: {
+                        HStack {
+                            Text("Clear location")
+                                .font(.body)
+                                .foregroundStyle(Color.primary)
+                            Spacer()
+                            Image(systemName: "xmark")
+                                .frame(width: 24)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(Rectangle())
                     }
+                    .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
                 }
                 Section {
                     ForEach(matchingLocations, id: \.self) { location in
@@ -681,15 +694,19 @@ private struct WildFindLocationPicker: View {
                         } label: {
                             HStack {
                                 Text(verbatim: location)
-                                    .foregroundStyle(.primary)
+                                    .font(.body)
+                                    .foregroundStyle(Color.primary)
                                 Spacer()
                                 if wildFindLocationKey(location) == wildFindLocationKey(request.selection) {
                                     Image(systemName: "checkmark")
+                                        .frame(width: 24)
+                                        .accessibilityHidden(true)
                                 }
                             }
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())
                         }
+                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
                         .accessibilityAddTraits(
                             wildFindLocationKey(location) == wildFindLocationKey(request.selection)
                                 ? .isSelected : []
