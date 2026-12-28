@@ -1709,6 +1709,23 @@
         }
       }
     },
+    "Saved locations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved locations"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已保存的地点"
+          }
+        }
+      }
+    },
     "Saved token" : {
       "localizations" : {
         "zh-Hans" : {
@@ -10062,6 +10079,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未设置提醒"
+          }
+        }
+      }
+    },
+    "No saved locations found. Enter a new location in the location field." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved locations found. Enter a new location in the location field."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到已保存的地点。请在地点输入框中输入新地点。"
           }
         }
       }

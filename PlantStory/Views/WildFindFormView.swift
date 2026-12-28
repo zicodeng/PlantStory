@@ -39,7 +39,7 @@ struct WildFindFormView: View {
     @State private var hasGeneratedAISuggestion = false
     @State private var aiSuggestion: WildFindAISuggestion?
     @State private var aiAlert: WildFindFormAIAlert?
-    @State private var locationPicker: WildFindLocationPickerRequest?
+    @State private var locationPicker: LocationPickerRequest?
     private let aiService = PlantAIService()
 
     init(find: WildFind? = nil) {
@@ -177,10 +177,11 @@ struct WildFindFormView: View {
                                 .textInputAutocapitalization(.words)
 
                             Button {
-                                locationPicker = WildFindLocationPickerRequest(
+                                locationPicker = LocationPickerRequest(
                                     id: index,
                                     selection: photoLocations[index],
-                                    options: locationOptions()
+                                    options: locationOptions(),
+                                    mostRecentFirst: true
                                 )
                             } label: {
                                 Image(systemName: "chevron.down.circle.fill")
@@ -265,7 +266,7 @@ struct WildFindFormView: View {
             }
         }
         .sheet(item: $locationPicker) { request in
-            WildFindLocationPicker(request: request) { location in
+            LocationPicker(request: request) { location in
                 guard photoLocations.indices.contains(request.id) else { return }
                 photoLocations[request.id] = location
             }
@@ -304,7 +305,7 @@ struct WildFindFormView: View {
         func include(_ value: String, date: Date) {
             let name = value.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !name.isEmpty else { return }
-            let key = wildFindLocationKey(name)
+            let key = savedLocationKey(name)
             if let existing = locations[key], existing.date >= date { return }
             locations[key] = (name, date)
         }
@@ -638,105 +639,5 @@ private struct WildFindAISuggestionReviewView: View {
             }
             .padding(.vertical, 2)
         }
-    }
-}
-
-private func wildFindLocationKey(_ value: String) -> String {
-    value.trimmingCharacters(in: .whitespacesAndNewlines)
-        .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
-}
-
-private struct WildFindLocationPickerRequest: Identifiable {
-    let id: Int
-    let selection: String
-    let options: [String]
-}
-
-private struct WildFindLocationPicker: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var searchText = ""
-
-    let request: WildFindLocationPickerRequest
-    let onSelect: (String) -> Void
-
-    private var matchingLocations: [String] {
-        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
-        return query.isEmpty ? request.options : request.options.filter {
-            $0.localizedStandardContains(query)
-        }
-    }
-
-    var body: some View {
-        NavigationStack {
-            List {
-                if !request.selection.isEmpty {
-                    Button {
-                        select("")
-                    } label: {
-                        HStack {
-                            Text("Clear location")
-                                .font(.body)
-                                .foregroundStyle(Color.primary)
-                            Spacer()
-                            Image(systemName: "xmark")
-                                .frame(width: 24)
-                                .accessibilityHidden(true)
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                    }
-                    .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
-                }
-                Section {
-                    ForEach(matchingLocations, id: \.self) { location in
-                        Button {
-                            select(location)
-                        } label: {
-                            HStack {
-                                Text(verbatim: location)
-                                    .font(.body)
-                                    .foregroundStyle(Color.primary)
-                                Spacer()
-                                if wildFindLocationKey(location) == wildFindLocationKey(request.selection) {
-                                    Image(systemName: "checkmark")
-                                        .frame(width: 24)
-                                        .accessibilityHidden(true)
-                                }
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                        }
-                        .listRowInsets(EdgeInsets(top: 0, leading: 20, bottom: 0, trailing: 20))
-                        .accessibilityAddTraits(
-                            wildFindLocationKey(location) == wildFindLocationKey(request.selection)
-                                ? .isSelected : []
-                        )
-                    }
-                    if matchingLocations.isEmpty {
-                        Text("No saved locations found. Enter a new location in the sighting’s location field.")
-                            .foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text("Locations · most recent first")
-                }
-            }
-            .navigationTitle("Choose a location")
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(
-                text: $searchText,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Text("Search locations")
-            )
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
-        }
-    }
-
-    private func select(_ location: String) {
-        onSelect(location)
-        dismiss()
     }
 }

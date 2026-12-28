@@ -12,6 +12,7 @@
 		A10000000000000000000003 /* PlantStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* PlantStore.swift */; };
 		A10000000000000000000004 /* PlantListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* PlantListView.swift */; };
 		A10000000000000000000005 /* PlantDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* PlantDetailView.swift */; };
+		681E9F54A0864D4FA9D5DDB0 /* LocationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DD5E4AA1B6941D58DF6BEFF /* LocationPicker.swift */; };
 		A10000000000000000000006 /* PlantFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* PlantFormView.swift */; };
 		A10000000000000000000007 /* PlantPhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* PlantPhoto.swift */; };
 		A10000000000000000000008 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* Assets.xcassets */; };
@@ -89,6 +90,7 @@
 		B10000000000000000000003 /* PlantStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantStore.swift; sourceTree = "<group>"; };
 		B10000000000000000000004 /* PlantListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantListView.swift; sourceTree = "<group>"; };
 		B10000000000000000000005 /* PlantDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantDetailView.swift; sourceTree = "<group>"; };
+		1DD5E4AA1B6941D58DF6BEFF /* LocationPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationPicker.swift; sourceTree = "<group>"; };
 		B10000000000000000000006 /* PlantFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantFormView.swift; sourceTree = "<group>"; };
 		B10000000000000000000007 /* PlantPhoto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlantPhoto.swift; sourceTree = "<group>"; };
 		B10000000000000000000008 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 				B10000000000000000000004 /* PlantListView.swift */,
 				B10000000000000000000005 /* PlantDetailView.swift */,
 				B10000000000000000000006 /* PlantFormView.swift */,
+				1DD5E4AA1B6941D58DF6BEFF /* LocationPicker.swift */,
 				B10000000000000000000007 /* PlantPhoto.swift */,
 				B1000000000000000000000C /* WildFindsView.swift */,
 				B1000000000000000000000D /* WildFindFormView.swift */,
@@ -394,6 +397,7 @@
 				A10000000000000000000004 /* PlantListView.swift in Sources */,
 				A10000000000000000000005 /* PlantDetailView.swift in Sources */,
 				A10000000000000000000006 /* PlantFormView.swift in Sources */,
+				681E9F54A0864D4FA9D5DDB0 /* LocationPicker.swift in Sources */,
 				A10000000000000000000007 /* PlantPhoto.swift in Sources */,
 				A10000000000000000000009 /* WildFind.swift in Sources */,
 				A1000000000000000000000A /* WildFindStore.swift in Sources */,

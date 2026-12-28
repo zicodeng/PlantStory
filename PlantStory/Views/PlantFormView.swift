@@ -45,6 +45,7 @@ struct PlantFormView: View {
     @State private var hasGeneratedAISuggestion = false
     @State private var aiSuggestion: PlantAISuggestion?
     @State private var aiAlert: PlantFormAIAlert?
+    @State private var locationPicker: LocationPickerRequest?
     @State private var shouldRequestWateringReminderAuthorization = false
     @State private var isSaving = false
     private let aiService = PlantAIService()
@@ -111,31 +112,19 @@ struct PlantFormView: View {
                         .textInputAutocapitalization(.words)
 
                     if !existingLocationOptions.isEmpty {
-                        Menu {
-                            ForEach(existingLocationOptions, id: \.self) { option in
-                                Button {
-                                    location = option
-                                } label: {
-                                    if locationMatches(option) {
-                                        Label(option, systemImage: "checkmark")
-                                    } else {
-                                        Text(option)
-                                    }
-                                }
-                            }
-
-                            if normalizedLocation != nil {
-                                Divider()
-                                Button("Clear location", systemImage: "xmark") {
-                                    location = ""
-                                }
-                            }
+                        Button {
+                            locationPicker = LocationPickerRequest(
+                                id: 0,
+                                selection: location,
+                                options: existingLocationOptions
+                            )
                         } label: {
                             Image(systemName: "chevron.down.circle.fill")
                                 .font(.title3)
                                 .frame(width: 32, height: 32)
                                 .contentShape(Rectangle())
                         }
+                        .buttonStyle(.borderless)
                         .accessibilityLabel("Choose an existing location")
                         .accessibilityHint("Shows locations already used by your plants")
                     }
@@ -386,6 +375,11 @@ struct PlantFormView: View {
                             || isRequestingAISuggestion
                             || isSaving
                     )
+            }
+        }
+        .sheet(item: $locationPicker) { request in
+            LocationPicker(request: request) { selection in
+                location = selection
             }
         }
         .sheet(item: $aiSuggestion) { suggestion in
@@ -785,11 +779,6 @@ struct PlantFormView: View {
         return locationsByKey.values.sorted {
             $0.localizedStandardCompare($1) == .orderedAscending
         }
-    }
-
-    private func locationMatches(_ option: String) -> Bool {
-        guard let normalizedLocation else { return false }
-        return locationKey(normalizedLocation) == locationKey(option)
     }
 
     private func cleanedLocation(_ location: String?) -> String? {

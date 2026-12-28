@@ -6,6 +6,7 @@ All notable user-facing changes to PlantStory are recorded here under **New feat
 
 ### New features
 
+- Choose or search saved My Garden locations with a compact picker and right-aligned selection and clear icons.
 - Reuse locations from other Wild Finds with a searchable location picker for each photo sighting, with recent places first.
 
 ## [1.18] - 2026-12-05
