@@ -2,6 +2,12 @@
 
 All notable user-facing changes to PlantStory are recorded here under **New features** and **Bug fixes**. These entries can also be used to prepare App Store “What’s New” notes.
 
+## [1.19] - Unreleased
+
+### New features
+
+- Reuse locations from other Wild Finds with a searchable location picker for each photo sighting, with recent places first.
+
 ## [1.18] - 2026-12-05
 
 ### New features

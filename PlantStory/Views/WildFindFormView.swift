@@ -39,6 +39,7 @@ struct WildFindFormView: View {
     @State private var hasGeneratedAISuggestion = false
     @State private var aiSuggestion: WildFindAISuggestion?
     @State private var aiAlert: WildFindFormAIAlert?
+    @State private var locationPicker: WildFindLocationPickerRequest?
     private let aiService = PlantAIService()
 
     init(find: WildFind? = nil) {
@@ -174,9 +175,24 @@ struct WildFindFormView: View {
 
                             TextField("Location for this sighting…", text: $photoLocations[index])
                                 .textInputAutocapitalization(.words)
+
+                            Button {
+                                locationPicker = WildFindLocationPickerRequest(
+                                    id: index,
+                                    selection: photoLocations[index],
+                                    options: locationOptions()
+                                )
+                            } label: {
+                                Image(systemName: "chevron.down.circle.fill")
+                                    .font(.title3)
+                                    .frame(width: 44, height: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel("Choose an existing location")
+                            .accessibilityHint("Search locations from your wild finds")
                         }
                         .padding(.horizontal, 12)
-                        .padding(.vertical, 10)
                         .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 10))
 
                         TextField("Add a note about this photo…", text: $photoNotes[index], axis: .vertical)
@@ -248,6 +264,12 @@ struct WildFindFormView: View {
                     .disabled(trimmedName.isEmpty || isLoadingPhotos || isRequestingAISuggestion)
             }
         }
+        .sheet(item: $locationPicker) { request in
+            WildFindLocationPicker(request: request) { location in
+                guard photoLocations.indices.contains(request.id) else { return }
+                photoLocations[request.id] = location
+            }
+        }
         .sheet(item: $aiSuggestion) { suggestion in
             WildFindAISuggestionReviewView(suggestion: suggestion) {
                 apply(suggestion)
@@ -272,6 +294,37 @@ struct WildFindFormView: View {
                 )
             }
         }
+    }
+
+    // Build a lightweight snapshot only when the picker opens, not for every photo row
+    // or keystroke in the editor. Photos stay in the local store.
+    private func locationOptions() -> [String] {
+        var locations: [String: (name: String, date: Date)] = [:]
+
+        func include(_ value: String, date: Date) {
+            let name = value.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty else { return }
+            let key = wildFindLocationKey(name)
+            if let existing = locations[key], existing.date >= date { return }
+            locations[key] = (name, date)
+        }
+
+        for find in store.finds where find.id != existingFind?.id {
+            for index in find.photos.indices {
+                include(find.locationForPhoto(at: index), date: find.dateForPhoto(at: index))
+            }
+            if find.photos.isEmpty, let location = find.location {
+                include(location, date: find.discoveredDate)
+            }
+        }
+        for index in photoLocations.indices {
+            include(photoLocations[index], date: photoDates[index])
+        }
+
+        return locations.values.sorted {
+            if $0.date != $1.date { return $0.date > $1.date }
+            return $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }.map(\.name)
     }
 
     private var trimmedName: String {
@@ -585,5 +638,88 @@ private struct WildFindAISuggestionReviewView: View {
             }
             .padding(.vertical, 2)
         }
+    }
+}
+
+private func wildFindLocationKey(_ value: String) -> String {
+    value.trimmingCharacters(in: .whitespacesAndNewlines)
+        .folding(options: [.caseInsensitive, .diacriticInsensitive], locale: .current)
+}
+
+private struct WildFindLocationPickerRequest: Identifiable {
+    let id: Int
+    let selection: String
+    let options: [String]
+}
+
+private struct WildFindLocationPicker: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var searchText = ""
+
+    let request: WildFindLocationPickerRequest
+    let onSelect: (String) -> Void
+
+    private var matchingLocations: [String] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        return query.isEmpty ? request.options : request.options.filter {
+            $0.localizedStandardContains(query)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                if !request.selection.isEmpty {
+                    Button("Clear location", systemImage: "xmark") {
+                        select("")
+                    }
+                }
+                Section {
+                    ForEach(matchingLocations, id: \.self) { location in
+                        Button {
+                            select(location)
+                        } label: {
+                            HStack {
+                                Text(verbatim: location)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if wildFindLocationKey(location) == wildFindLocationKey(request.selection) {
+                                    Image(systemName: "checkmark")
+                                }
+                            }
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityAddTraits(
+                            wildFindLocationKey(location) == wildFindLocationKey(request.selection)
+                                ? .isSelected : []
+                        )
+                    }
+                    if matchingLocations.isEmpty {
+                        Text("No saved locations found. Enter a new location in the sighting’s location field.")
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Locations · most recent first")
+                }
+            }
+            .navigationTitle("Choose a location")
+            .navigationBarTitleDisplayMode(.inline)
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: Text("Search locations")
+            )
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func select(_ location: String) {
+        onSelect(location)
+        dismiss()
     }
 }

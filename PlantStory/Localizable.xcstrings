@@ -4430,6 +4430,23 @@
         }
       }
     },
+    "Choose a location" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a location"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择地点"
+          }
+        }
+      }
+    },
     "Choose a month for seasonal care. Watering shows plants due today or overdue." : {
       "localizations" : {
         "zh-Hans" : {
@@ -4508,6 +4525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择已有位置"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose an existing location"
           }
         }
       }
@@ -4630,6 +4653,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清空位置"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear location"
           }
         }
       }
@@ -8732,6 +8761,23 @@
         }
       }
     },
+    "Locations · most recent first" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locations · most recent first"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "地点·最近记录优先"
+          }
+        }
+      }
+    },
     "Long dry periods or very dry air can leave delicate leaf tips crisp." : {
       "extractionState" : "stale",
       "localizations" : {
@@ -10016,6 +10062,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未设置提醒"
+          }
+        }
+      }
+    },
+    "No saved locations found. Enter a new location in the sighting’s location field." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved locations found. Enter a new location in the sighting’s location field."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到已保存的地点。请在本次记录的地点输入框中输入新地点。"
           }
         }
       }
@@ -12789,6 +12852,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "搜索俗名或学名"
+          }
+        }
+      }
+    },
+    "Search locations" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search locations"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索地点"
+          }
+        }
+      }
+    },
+    "Search locations from your wild finds" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search locations from your wild finds"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搜索野外发现中使用过的地点"
           }
         }
       }
