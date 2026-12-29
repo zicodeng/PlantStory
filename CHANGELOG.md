@@ -2,7 +2,7 @@
 
 All notable user-facing changes to PlantStory are recorded here under **New features** and **Bug fixes**. These entries can also be used to prepare App Store “What’s New” notes.
 
-## [1.19] - Unreleased
+## [1.19] - 2026-12-28
 
 ### New features
 
