@@ -110,6 +110,24 @@ final class PlantStore: ObservableObject {
         save()
     }
 
+    func updateWatering(for plant: Plant, on originalDate: Date, to date: Date) {
+        guard let plantIndex = plants.firstIndex(where: { $0.id == plant.id }),
+              let wateringIndex = plants[plantIndex].wateringHistory.firstIndex(of: originalDate) else { return }
+        var history = plants[plantIndex].wateringHistory
+        history[wateringIndex] = date
+        plants[plantIndex].wateringHistory = cappedHistory(history)
+        save()
+    }
+
+    func updateFertilizing(for plant: Plant, on originalDate: Date, to date: Date) {
+        guard let plantIndex = plants.firstIndex(where: { $0.id == plant.id }) else { return }
+        var history = plants[plantIndex].fertilizingEvents
+        guard let fertilizingIndex = history.firstIndex(of: originalDate) else { return }
+        history[fertilizingIndex] = date
+        plants[plantIndex].fertilizingHistory = cappedHistory(history)
+        save()
+    }
+
     func fertilize(_ plant: Plant, on date: Date = .now) {
         guard let index = plants.firstIndex(where: { $0.id == plant.id }) else { return }
         var history = plants[index].fertilizingHistory ?? []

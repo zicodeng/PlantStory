@@ -10,9 +10,16 @@ private enum CareHistoryKind: String {
         case .fertilizing: AppLocalization.string("fertilizing entry")
         }
     }
+
+    var editorTitle: LocalizedStringKey {
+        switch self {
+        case .watering: "Edit watering"
+        case .fertilizing: "Edit fertilizing"
+        }
+    }
 }
 
-private struct CareHistoryDeletion: Identifiable {
+private struct CareHistoryEntry: Identifiable {
     let id = UUID()
     let kind: CareHistoryKind
     let date: Date
@@ -26,7 +33,8 @@ struct PlantDetailView: View {
 
     @State private var showingEdit = false
     @State private var showingDeleteConfirmation = false
-    @State private var careEntryToDelete: CareHistoryDeletion?
+    @State private var careEntryToDelete: CareHistoryEntry?
+    @State private var careEntryToEdit: CareHistoryEntry?
     @State private var showingAllWateringHistory = false
     @State private var showingAllFertilizingHistory = false
     @State private var heroPhoto: PlantPhotoAsset?
@@ -122,6 +130,11 @@ struct PlantDetailView: View {
         .sheet(item: $reminderPlant) { plant in
             NavigationStack {
                 WateringReminderEditorView(plant: plant)
+            }
+        }
+        .sheet(item: $careEntryToEdit) { entry in
+            NavigationStack {
+                CareHistoryEditorView(plant: currentPlant, entry: entry)
             }
         }
         .fullScreenCover(item: $selectedPhoto) { photo in
@@ -438,7 +451,7 @@ struct PlantDetailView: View {
                     .padding(.vertical, 8)
             } else {
                 VStack(spacing: 0) {
-                    ForEach(Array(visibleHistory.enumerated()), id: \.element) { index, date in
+                    ForEach(Array(visibleHistory.enumerated()), id: \.offset) { index, date in
                         HStack {
                             Image(systemName: rowIcon)
                                 .symbolRenderingMode(.palette)
@@ -447,16 +460,23 @@ struct PlantDetailView: View {
                                 .font(.subheadline)
                                 .foregroundStyle(.white)
                             Spacer()
+                            Button {
+                                careEntryToEdit = CareHistoryEntry(kind: historyKind, date: date)
+                            } label: {
+                                careHistoryActionIcon("pencil", background: accent)
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(accent)
+                            .accessibilityLabel(
+                                "Edit \(historyKind.entryTitle) from \(AppLocalization.dateString(date, dateStyle: .medium, timeStyle: .short))"
+                            )
                             Button(role: .destructive) {
-                                careEntryToDelete = CareHistoryDeletion(
+                                careEntryToDelete = CareHistoryEntry(
                                     kind: historyKind,
                                     date: date
                                 )
                             } label: {
-                                Image(systemName: "trash.fill")
-                                    .font(.caption.weight(.semibold))
-                                    .frame(width: 34, height: 34)
-                                    .background(.red.opacity(0.13), in: Circle())
+                                careHistoryActionIcon("trash.fill", background: .red)
                             }
                             .buttonStyle(.plain)
                             .foregroundStyle(.red.opacity(0.9))
@@ -496,6 +516,18 @@ struct PlantDetailView: View {
             }
         }
         .gardenCardStyle(panel: panel)
+    }
+
+    private func careHistoryActionIcon(_ symbol: String, background: Color) -> some View {
+        Image(systemName: symbol)
+            .resizable()
+            .scaledToFit()
+            .fontWeight(.semibold)
+            .frame(width: 12, height: 12)
+            .frame(width: 34, height: 34)
+            .background(background.opacity(0.13), in: Circle())
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(Rectangle())
     }
 
     private var wateringReminderRow: some View {
@@ -564,7 +596,7 @@ struct PlantDetailView: View {
         return .white.opacity(0.58)
     }
 
-    private func deleteCareHistoryEntry(_ deletion: CareHistoryDeletion) {
+    private func deleteCareHistoryEntry(_ deletion: CareHistoryEntry) {
         withAnimation {
             switch deletion.kind {
             case .watering:
@@ -657,6 +689,50 @@ struct PlantDetailView: View {
 
     private var hasSeasonalCareSchedule: Bool {
         !currentPlant.fertilizingMonthNames.isEmpty || !currentPlant.pruningMonthNames.isEmpty
+    }
+}
+
+private struct CareHistoryEditorView: View {
+    @EnvironmentObject private var store: PlantStore
+    @Environment(\.dismiss) private var dismiss
+
+    let plant: Plant
+    let entry: CareHistoryEntry
+    @State private var date: Date
+
+    init(plant: Plant, entry: CareHistoryEntry) {
+        self.plant = plant
+        self.entry = entry
+        _date = State(initialValue: entry.date)
+    }
+
+    var body: some View {
+        Form {
+            DatePicker(
+                "Date and time",
+                selection: $date,
+                in: ...Date.now,
+                displayedComponents: [.date, .hourAndMinute]
+            )
+        }
+        .navigationTitle(entry.kind.editorTitle)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+                Button("Cancel") { dismiss() }
+            }
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Save") {
+                    switch entry.kind {
+                    case .watering:
+                        store.updateWatering(for: plant, on: entry.date, to: date)
+                    case .fertilizing:
+                        store.updateFertilizing(for: plant, on: entry.date, to: date)
+                    }
+                    dismiss()
+                }
+            }
+        }
     }
 }
 
